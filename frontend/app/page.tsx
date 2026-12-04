@@ -3,9 +3,9 @@ import Terminal from "../components/Terminal";
 
 type Project = {
   name: string;
-  stack: string;
+  stack?: string;
   year: string;
-  description: string;
+  description?: string;
   link?: string;
 };
 
@@ -66,14 +66,18 @@ const ProjectCard = ({
       <span className={`${accentText} text-xs`}>{project.year}</span>
     </div>
     <div className="pl-4 border-l border-neutral-200 dark:border-neutral-800 ml-1">
-      <p className={`${secondaryText} mb-2 leading-relaxed max-w-2xl`}>
-        {project.description}
-      </p>
-      <div className="flex flex-wrap gap-1.5 mt-3">
-        {project.stack.split(",").map((tech) => (
-          <TechBadge key={tech} tech={tech} />
-        ))}
-      </div>
+      {project.description && (
+        <p className={`${secondaryText} mb-2 leading-relaxed max-w-2xl`}>
+          {project.description}
+        </p>
+      )}
+      {project.stack && (
+        <div className="flex flex-wrap gap-1.5 mt-3">
+          {project.stack.split(",").map((tech) => (
+            <TechBadge key={tech} tech={tech} />
+          ))}
+        </div>
+      )}
     </div>
   </article>
 );
@@ -85,6 +89,21 @@ const Page = () => {
 
   const projectSections: ProjectSection[] = [
     {
+      title: "experience",
+      projects: [
+        {
+          name: "Software Engineering Intern - Patry Group Inc.",
+          year: "Sept 2026 - present",
+          description: "Operations team",
+        },
+        {
+          name: "Software Engineering Intern - Husky Technologies",
+          year: "May 2026 - Aug 2026",
+          description: "Hot Runner Controls team",
+        },
+      ],
+    },
+    {
       title: "club projects",
       projects: [
         {
@@ -92,8 +111,7 @@ const Page = () => {
           stack: "React, Next.js, TypeScript, React Query, Zustand, Tailwind CSS, Golang, PostgreSQL",
           year: "2025 - 2026",
           link: "https://www.bonsaistudy.com/",
-          description: `Built a production AI-powered language learning platform with a cross-functional team of 12 in QTMA, Queen's student-led startup incubator.
-          Developed the user flow, including onboarding, plan generation, lesson navigation, and attempt history, and built the user access system.`,
+          description: "Built Bonsai 🪴",
         },
       ],
     },
@@ -132,42 +150,6 @@ const Page = () => {
           link: "https://github.com/Jason10293/budget-agent",
           description: `Built an iMessage budgeting assistant that records expenses to Google Sheets and answers questions about totals, merchants, categories, largest purchases, and recent spending.
             Added intent routing, structured tool calling, typing indicators, and multi-turn clarification so incomplete expense messages can be resolved conversationally before being saved.`,
-        },
-        {
-          name: "Cloud Code Snippet Sharing Platform",
-          stack:
-            "React, Express.js, JavaScript, Python, PostgreSQL, AWS Lambda, Docker, GitHub Actions",
-          year: "2026",
-          link: "https://github.com/Jason10293/code-snippets",
-          description: `Built a full-stack code snippet manager allowing users to store, organize, and execute code snippets in multiple languages.
-            Leveraged AWS Lambda and SAM for serverless isolated code execution.
-            Set up an automated CI/CD pipeline with GitHub Actions and Docker to test builds and deploy images on each commit.
-            Engineered a RESTful API using Node.js and PostgreSQL with full CRUD functionality via raw SQL queries.`,
-        },
-        {
-          name: "PokePrice - Pokemon Higher Lower",
-          stack: "Next.js, TypeScript, Golang, PostgreSQL, Docker, Auth.js",
-          year: "2025 - 2026",
-          link: "https://github.com/Jason10293/Pokemon-Higher-Lower",
-          description: `Built a full-stack higher or lower guessing game using real Pokemon TCG card market prices.
-            Designed a Go backend API with chi router and PostgreSQL for serving over a thousand cards,
-            and a Next.js frontend with Auth.js authentication, Framer Motion animations, and responsive card layouts.`,
-        },
-        {
-          name: "GO Backend API",
-          stack: "Golang, PostgreSQL",
-          year: "2025",
-          description: `Built a modular Go e-commerce API with versioned routes, JWT auth, and role based user and product management.
-            Integrated PostgreSQL through sqlc with automated migrations for safer, type checked queries.
-             Reached over eighty percent test coverage using interface driven design, httptest mocks, and streamlined build workflows.`,
-        },
-        {
-          name: "Redis Clone",
-          stack: "C",
-          year: "2024",
-          description: `Built a Redis inspired high-performance in-memory key value store with durable append only persistence and optimized data structures. 
-            Added a full Criterion test suite to validate behavior and edge cases.
-             Improved performance by about fifty percent by profiling with Valgrind and eliminating memory leaks.`,
         },
       ],
     },
