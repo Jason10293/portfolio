@@ -122,32 +122,27 @@ const Page = () => {
           name: "LoL Match Ledger",
           stack: "TypeScript, SQLite",
           year: "2026 - present",
-          description: `Building a double-entry ledger that tracks gold earned and spent in League of Legends matches.
-            Kept the data consistent with atomic transaction posting, balanced debits and credits, and reversals.
-            Turns Riot Games API data from 7 match event types into ledger transactions.`,
+          description: "Building a double-entry ledger that turns Riot Games API match events into transactions tracking gold earned and spent in League of Legends.",
         },
         {
           name: "Worlds Bingo",
           stack: "Ruby on Rails, PostgreSQL",
           year: "2026 - present",
-          description: `Building a real-time multiplayer bingo app to play along with the League of Legends World Championship.
-            Designed a PostgreSQL schema for rooms, players, and cards with unique indexes and foreign keys.`,
+          description: "Building a real-time multiplayer bingo app to play along with the League of Legends World Championship.",
         },
         {
           name: "Cubing Coach",
           stack: "Next.js, TypeScript, Python, Supabase",
           year: "2026 - present",
           link: "https://github.com/Jason10293/cubing-coach",
-          description: `Built a local-first CFOP training app that connects to GAN smart cubes, captures every turn, and reconstructs solves for interactive replay.
-            Developed deterministic analysis for phase splits, move efficiency, pauses, and search habits, then surfaced evidence-linked coaching alongside progress tracking and optional private AI explanations.`,
+          description: "Built a training app that connects to smart Rubik's cubes, replays every solve, and gives coaching on move efficiency and pauses.",
         },
         {
           name: "Budget Agent",
           stack: "JavaScript, Node.js, OpenAI",
           year: "2026 - present",
           link: "https://github.com/Jason10293/budget-agent",
-          description: `Built an iMessage budgeting assistant that records expenses to Google Sheets and answers questions about totals, merchants, categories, largest purchases, and recent spending.
-            Added intent routing, structured tool calling, typing indicators, and multi-turn clarification so incomplete expense messages can be resolved conversationally before being saved.`,
+          description: "Built an iMessage budgeting assistant that logs expenses to Google Sheets and answers questions about your spending.",
         },
       ],
     },
