@@ -153,11 +153,7 @@ const Page = () => {
       {/* About Me */}
       <section>
         <p className={`${secondaryText} leading-relaxed max-w-2xl`}>
-          {/* Replace this with your own bio */}
-          Computer Science student at Queen's University and software
-          engineering intern at Patry Group, previously at Husky Technologies.
-          I love building full-stack applications. Amateur volleyball and
-          badminton player, and addicted to solving 3x3s.
+          CS @ Queen's University
         </p>
         {/* Contact Links */}
         <div className="flex gap-4 text-xs uppercase tracking-widest mt-6">
