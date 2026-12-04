@@ -70,12 +70,13 @@ export const Link = ({ href, children, className }: LinkProps) => {
   const { route, push } = useRouter();
   const isActive = route === href;
   const baseClass = className ? className.trim() : '';
-  const activeClass = 'text-neutral-900 dark:text-white';
-  const inactiveClass = 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white';
+  const activeClass = 'text-ink font-medium';
+  const inactiveClass = 'text-ink-2 hover:text-ink hover:bg-surface';
   
   return (
     <a
       href={href}
+      aria-current={isActive ? 'page' : undefined}
       onClick={(e) => {
         e.preventDefault();
         push(href);

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Jason Wu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       (function () {
@@ -24,52 +24,71 @@
         theme: {
           extend: {
             fontFamily: {
-              mono: ['Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
+              sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+              mono: ['"SF Mono"', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', 'monospace'],
             },
             colors: {
-              spotify: '#1DB954',
-              'cat-primary': '#FF9F1C',
-              'cat-secondary': '#FFBF69',
+              canvas: 'rgb(var(--canvas) / <alpha-value>)',
+              surface: 'rgb(var(--surface) / <alpha-value>)',
+              line: 'rgb(var(--line) / <alpha-value>)',
+              ink: 'rgb(var(--ink) / <alpha-value>)',
+              'ink-2': 'rgb(var(--ink-2) / <alpha-value>)',
+              'ink-3': 'rgb(var(--ink-3) / <alpha-value>)',
+              accent: 'rgb(var(--accent) / <alpha-value>)',
             },
-            animation: {
-              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'bounce-slow': 'bounce 2s infinite',
-            }
           },
         },
       }
     </script>
     <style>
-      /* Custom scrollbar for minimalist light look */
-      ::-webkit-scrollbar {
-        width: 8px;
+      /* Design tokens: warm minimal. One olive accent on warm neutrals. */
+      :root {
+        --canvas: 246 244 239;   /* #F6F4EF */
+        --surface: 252 251 248;  /* #FCFBF8 */
+        --line: 229 225 216;     /* #E5E1D8 */
+        --ink: 31 30 27;         /* #1F1E1B */
+        --ink-2: 102 98 90;      /* #66625A */
+        --ink-3: 150 145 135;    /* #969187 */
+        --accent: 107 127 78;    /* #6B7F4E */
+        /* Tones: one per project, earthy and muted so they sit together. */
+        --olive: 107 127 78;     /* #6B7F4E */
+        --ochre: 176 125 36;     /* #B07D24 */
+        --clay: 190 86 60;       /* #BE563C */
+        --dusk: 74 106 140;      /* #4A6A8C */
+        --plum: 136 78 122;      /* #884E7A */
+        --sea: 44 122 115;       /* #2C7A73 */
+        color-scheme: light;
       }
-      ::-webkit-scrollbar-track {
-        background: #f5f5f5; 
+      .dark {
+        --canvas: 22 21 19;      /* #161513 */
+        --surface: 31 30 27;     /* #1F1E1B */
+        --line: 48 46 42;        /* #302E2A */
+        --ink: 237 234 227;      /* #EDEAE3 */
+        --ink-2: 168 163 153;    /* #A8A399 */
+        --ink-3: 112 107 98;     /* #706B62 */
+        --accent: 160 179 125;   /* #A0B37D */
+        --olive: 160 179 125;    /* #A0B37D */
+        --ochre: 222 172 84;     /* #DEAC54 */
+        --clay: 226 128 100;     /* #E28064 */
+        --dusk: 132 166 202;     /* #84A6CA */
+        --plum: 198 142 186;     /* #C68EBA */
+        --sea: 104 186 176;      /* #68BAB0 */
+        color-scheme: dark;
       }
-      ::-webkit-scrollbar-thumb {
-        background: #d4d4d4; 
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #a3a3a3; 
-      }
-      
-      .crt::before {
-        content: " ";
-        display: block;
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        right: 0;
-        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-        z-index: 2;
-        background-size: 100% 2px, 3px 100%;
-        pointer-events: none;
+      ::selection { background: rgb(var(--accent) / 0.25); }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: rgb(var(--canvas)); }
+      ::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 8px; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { scrollbar-width: none; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @keyframes eq { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
       }
     </style>
 </head>
-  <body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-mono antialiased selection:bg-black selection:text-white">
+  <body class="bg-canvas text-ink font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
