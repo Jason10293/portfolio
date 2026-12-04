@@ -89,18 +89,32 @@ const Page = () => {
       projects: [
         {
           name: "Bonsai - Language Learning Platform",
-          stack: "Next.js, Golang, PostgreSQL",
-          year: "2025 - present",
+          stack: "React, Next.js, TypeScript, React Query, Zustand, Tailwind CSS, Golang, PostgreSQL",
+          year: "2025 - 2026",
           link: "https://www.bonsaistudy.com/",
-          description: `Building a personalized language learning platform in a tech incubator with a cross-functional team. 
-          Developed the user access system and contributed to core architecture alongside improvements 
-          to the backend data model, API surface, and session handling.`,
+          description: `Built a production AI-powered language learning platform with a cross-functional team of 12 in QTMA, Queen's student-led startup incubator.
+          Developed the user flow, including onboarding, plan generation, lesson navigation, and attempt history, and built the user access system.`,
         },
       ],
     },
     {
       title: "personal projects",
       projects: [
+        {
+          name: "LoL Match Ledger",
+          stack: "TypeScript, Fastify, Prisma, SQLite",
+          year: "2026 - present",
+          description: `Building a double-entry ledger that tracks gold earned and spent in League of Legends matches.
+            Kept the data consistent with atomic transaction posting, balanced debits and credits, and reversals.
+            Turns Riot Games API data from 7 match event types into ledger transactions.`,
+        },
+        {
+          name: "Worlds Bingo",
+          stack: "Ruby, Ruby on Rails, PostgreSQL, Tailwind CSS",
+          year: "2026 - present",
+          description: `Building a real-time multiplayer bingo app to play along with the League of Legends World Championship.
+            Designed a PostgreSQL schema for rooms, players, and cards with unique indexes and foreign keys.`,
+        },
         {
           name: "Cubing Coach",
           stack:
@@ -131,9 +145,9 @@ const Page = () => {
             Engineered a RESTful API using Node.js and PostgreSQL with full CRUD functionality via raw SQL queries.`,
         },
         {
-          name: "Pokemon Higher Lower",
+          name: "PokePrice - Pokemon Higher Lower",
           stack: "Next.js, TypeScript, Golang, PostgreSQL, Docker, Auth.js",
-          year: "2025 - present",
+          year: "2025 - 2026",
           link: "https://github.com/Jason10293/Pokemon-Higher-Lower",
           description: `Built a full-stack higher or lower guessing game using real Pokemon TCG card market prices.
             Designed a Go backend API with chi router and PostgreSQL for serving over a thousand cards,
@@ -165,9 +179,10 @@ const Page = () => {
       <section>
         <p className={`${secondaryText} leading-relaxed max-w-2xl`}>
           {/* Replace this with your own bio */}
-          Software developer and student who loves building full-stack
-          applications. Amateur volleyball and badminton player, seven-time
-          intramural champion, and addicted to solving 3x3s.
+          Computer Science student at Queen's University and software
+          engineering intern at Patry Group, previously at Husky Technologies.
+          I love building full-stack applications. Amateur volleyball and
+          badminton player, and addicted to solving 3x3s.
         </p>
         {/* Contact Links */}
         <div className="flex gap-4 text-xs uppercase tracking-widest mt-6">
