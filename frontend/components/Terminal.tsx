@@ -23,7 +23,7 @@ const COMMANDS: Record<string, string> = {
   contact:
     "Email: jason.wu@queensu.ca\nGitHub: github.com/Jason10293\nLinkedIn: linkedin.com/in/29jason-wu",
   projects:
-    "1. Cubing Coach\n2. Budget Agent\n3. Cloud Code Snippet Sharing Platform\n4. Pokemon Higher Lower\n5. Go Backend API\n6. Redis Clone",
+    "1. Bonsai\n2. LoL Match Ledger\n3. Worlds Bingo\n4. Cubing Coach\n5. Budget Agent",
   sudo: 'Permission denied: User is not in the sudoers file. Try "meow".',
 };
 
@@ -42,7 +42,7 @@ const DEFAULT_RESPONSES = [
 
 const getFallbackResponse = (input: string) => {
   if (input.includes("project")) {
-    return "Projects online: Cubing Coach, Budget Agent, Cloud Code Snippets, Pokemon Higher Lower, Go Backend API, and Redis Clone.";
+    return "Projects online: Bonsai, LoL Match Ledger, Worlds Bingo, Cubing Coach, and Budget Agent.";
   }
   if (input.includes("contact")) {
     return "Contact options: Github, LinkedIn, or Email via the hero section.";
