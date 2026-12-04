@@ -197,27 +197,15 @@ const Terminal: React.FC = () => {
     }, 300);
   };
 
-  const systemColor = "text-[rgb(var(--clay))]";
-  const userColor = "text-ink";
-  const modelColor = "text-ink-2";
-  const artColor = "text-[rgb(var(--ochre))]";
+  const systemColor = "text-neutral-400 dark:text-neutral-500";
+  const userColor = "text-neutral-900 dark:text-neutral-100";
+  const modelColor = "text-neutral-600 dark:text-neutral-300";
 
   return (
-    <div className="w-full rounded-3xl bg-surface border border-line font-mono text-[13px] leading-relaxed overflow-hidden">
-      <div className="flex items-center justify-between px-6 py-3 border-b border-line bg-[rgb(var(--plum)/0.06)] text-[12px]">
-        <span>
-          <span className="text-[rgb(var(--sea))]">guest</span>
-          <span className="text-ink-3">@</span>
-          <span className="text-[rgb(var(--plum))]">jason-wu</span>
-          <span className="text-ink-3">:</span>
-          <span className="text-[rgb(var(--dusk))]">~</span>
-        </span>
-        <span className="text-ink-3">zsh</span>
-      </div>
-      <div className="p-6">
+    <div className="w-full font-mono text-sm leading-relaxed">
       <div
         ref={scrollRef}
-        className="max-h-80 overflow-y-auto space-y-3 no-scrollbar"
+        className="max-h-96 overflow-y-auto mb-2 space-y-4 no-scrollbar"
       >
         {messages.map((msg) => (
           <div key={msg.id} className="break-words">
@@ -228,18 +216,14 @@ const Terminal: React.FC = () => {
 
               {msg.text === CAT_ASCII_AWAKE ? (
                 <pre
-                  className={`font-mono text-xs leading-none whitespace-pre overflow-hidden max-w-full ${artColor}`}
+                  className={`font-mono text-xs leading-none whitespace-pre overflow-hidden max-w-full ${modelColor}`}
                 >
                   {msg.text}
                 </pre>
               ) : (
                 <span
                   className={`${
-                    msg.role === "user"
-                      ? userColor
-                      : msg.role === "system"
-                      ? artColor
-                      : modelColor
+                    msg.role === "user" ? userColor : modelColor
                   } whitespace-pre-wrap`}
                 >
                   {msg.text}
@@ -253,7 +237,7 @@ const Terminal: React.FC = () => {
                 {msg.imageUrls.map((url, idx) => (
                   <div
                     key={idx}
-                    className="aspect-square bg-line overflow-hidden relative group rounded-xl"
+                    className="aspect-square bg-neutral-100 dark:bg-neutral-800 overflow-hidden relative group"
                   >
                     <img
                       src={url}
@@ -270,27 +254,24 @@ const Terminal: React.FC = () => {
         {isLoading && (
           <div>
             <span className={`mr-2 ${systemColor}`}></span>
-            <span className="animate-pulse text-ink-3">
+            <span className="animate-pulse text-neutral-300 dark:text-neutral-600">
               ...
             </span>
           </div>
         )}
       </div>
 
-      <form onSubmit={handleSend} className="flex gap-2 items-center mt-4 pt-4 border-t border-line">
+      <form onSubmit={handleSend} className="flex gap-2 items-center mt-4">
         <span className={`${systemColor} select-none`}>➜</span>
-        <span className="text-[rgb(var(--dusk))] select-none">~</span>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          className={`flex-1 bg-transparent border-none outline-none p-0 ${userColor} placeholder:text-ink-3`}
-          placeholder="Type a command (try help)"
-          aria-label="Terminal command"
+          className={`flex-1 bg-transparent border-none outline-none p-0 ${userColor} placeholder-neutral-300 dark:placeholder-neutral-500`}
+          placeholder="Command..."
           autoComplete="off"
         />
       </form>
-      </div>
     </div>
   );
 };

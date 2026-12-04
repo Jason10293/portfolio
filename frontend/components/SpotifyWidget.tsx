@@ -5,16 +5,12 @@ import {
   fetchNowPlaying,
   fetchTopArtists,
 } from "../services/spotify";
-import { useRouter } from "../lib/router";
 
 interface SpotifyWidgetProps {
   variant?: "full" | "compact" | "minimal";
 }
 
-const RANK_TONES = ["ochre", "clay", "plum", "dusk", "sea", "olive"];
-
 const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
-  const { push } = useRouter();
   const [currentSong, setCurrentSong] = useState<Song | null>(null);
   const [progress, setProgress] = useState(0);
   const [isLive, setIsLive] = useState(false);
@@ -168,14 +164,14 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
     });
   };
 
-  const headingColor = "text-ink-3";
-  const textColor = "text-ink";
-  const subTextColor = "text-ink-2";
-  const accentColor = "bg-[rgb(var(--sea))]";
-  const barBg = "bg-[rgb(var(--sea)/0.14)]";
+  const headingColor = "text-neutral-400 dark:text-neutral-500";
+  const textColor = "text-neutral-900 dark:text-neutral-50";
+  const subTextColor = "text-neutral-500 dark:text-neutral-400";
+  const accentColor = "bg-neutral-900 dark:bg-neutral-100";
+  const barBg = "bg-neutral-100 dark:bg-neutral-800";
   const statusColor = isLive
-    ? "text-[rgb(var(--sea))]"
-    : "text-ink-3";
+    ? "text-emerald-500"
+    : "text-neutral-400 dark:text-neutral-500";
   const progressPercent =
     currentSong && currentSong.durationMs > 0
       ? Math.min(100, (progress / currentSong.durationMs) * 100)
@@ -189,64 +185,31 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
     return currentSong.title;
   }, [loadingNowPlaying, currentSong]);
 
-  // Minimal variant: the header pill. Shows the live track with its album art,
-  // or the last played track when nothing is on.
+  // Minimal Variant (Header / Inline)
   if (variant === "minimal") {
-    const lastPlayed = recentTracks[0];
-    const track = currentSong ?? lastPlayed ?? null;
-    const cover = currentSong?.coverUrl || lastPlayed?.coverUrl;
-    const label = track
-      ? `${currentSong ? "Now playing" : "Last played"} ${track.title} by ${track.artist}`
-      : undefined;
     return (
-      <a
-        href="/music"
-        onClick={(e) => {
-          e.preventDefault();
-          push("/music");
-        }}
-        aria-label={label}
-        className="group inline-flex max-w-full items-center gap-3 min-h-11 p-1.5 pr-4 rounded-2xl bg-surface border border-line text-[14px] hover:border-[rgb(var(--sea)/0.5)] transition-colors"
-      >
-        <span className="relative shrink-0 w-10 h-10 rounded-xl overflow-hidden bg-[rgb(var(--sea)/0.14)] text-[rgb(var(--sea))] inline-flex items-center justify-center">
-          {track && cover ? (
-            <img src={cover} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 18V5l11-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="17" cy="16" r="3" />
-            </svg>
-          )}
-        </span>
-        {track ? (
-          <span className="min-w-0 flex flex-col leading-tight">
-            <span className="flex items-center gap-1.5 text-[11px] font-medium text-[rgb(var(--sea))]">
-              {currentSong ? (
-                <span className="flex items-end gap-[2px] h-2.5" aria-hidden="true">
-                  {[0, 150, 300].map((delay) => (
-                    <span
-                      key={delay}
-                      className="w-[2px] h-full rounded-full bg-[rgb(var(--sea))] origin-bottom animate-[eq_0.9s_ease-in-out_infinite]"
-                      style={{ animationDelay: `${delay}ms` }}
-                    />
-                  ))}
-                </span>
-              ) : null}
-              {currentSong ? "Now playing" : "Last played"}
+      <div className="flex items-center gap-3 text-xs font-medium text-neutral-500 dark:text-neutral-300 animate-in fade-in duration-700">
+        <div className="flex items-end gap-0.5 h-3 pb-0.5">
+          <div className="w-0.5 h-2 bg-emerald-500 animate-[bounce_1s_infinite]"></div>
+          <div className="w-0.5 h-3 bg-emerald-500 animate-[bounce_1.2s_infinite]"></div>
+          <div className="w-0.5 h-1.5 bg-emerald-500 animate-[bounce_0.8s_infinite]"></div>
+        </div>
+        {currentSong ? (
+          <div className="flex gap-1">
+            <span className="text-neutral-900 dark:text-neutral-100">
+              {currentSong.title}
             </span>
-            <span className="truncate mt-0.5">
-              <span className="text-ink">{track.title}</span>
-              <span className="text-ink-3"> · </span>
-              <span className="text-ink-2">{track.artist}</span>
+            <span className="text-neutral-400 dark:text-neutral-500">—</span>
+            <span className="text-neutral-500 dark:text-neutral-300">
+              {currentSong.artist}
             </span>
-          </span>
+          </div>
         ) : (
-          <span className="text-ink-2">
-            {loadingNowPlaying || loadingHistory ? "Checking Spotify…" : "Not listening right now"}
+          <span className="text-neutral-500 dark:text-neutral-400">
+            {loadingNowPlaying ? "Connecting…" : "No active session"}
           </span>
         )}
-      </a>
+      </div>
     );
   }
 
@@ -256,26 +219,15 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
       {/* Now Playing Section */}
       <div className="group">
         <h3
-          className={`text-[13px] font-medium ${headingColor} mb-8 border-b border-line pb-2`}
+          className={`text-xs uppercase tracking-widest ${headingColor} mb-8 border-b border-neutral-100 dark:border-neutral-800 pb-2`}
         >
-          Now playing
+          Now Playing
         </h3>
 
         <div className="flex flex-col md:flex-row md:items-end gap-6 mb-6">
-          <span className="shrink-0 w-24 h-24 rounded-2xl overflow-hidden bg-[rgb(var(--sea)/0.14)] text-[rgb(var(--sea))] inline-flex items-center justify-center">
-            {currentSong?.coverUrl ? (
-              <img src={currentSong.coverUrl} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 18V5l11-2v13" />
-                <circle cx="6" cy="18" r="3" />
-                <circle cx="17" cy="16" r="3" />
-              </svg>
-            )}
-          </span>
           <div className="flex-1 space-y-2">
             <div
-              className={`text-2xl md:text-3xl font-semibold tracking-tight ${textColor} leading-tight`}
+              className={`text-2xl md:text-3xl font-light tracking-tight ${textColor} leading-tight`}
             >
               {nowPlayingTitle}
             </div>
@@ -283,7 +235,7 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
               {currentSong ? (
                 <>
                   {currentSong.artist}{" "}
-                  <span className="text-ink-3 mx-2">
+                  <span className="text-neutral-300 dark:text-neutral-600 mx-2">
                     —
                   </span>{" "}
                   {currentSong.album}
@@ -295,13 +247,13 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
           </div>
 
           <div
-            className={`text-[13px] font-medium ${statusColor} flex flex-col items-end gap-1`}
+            className={`text-xs uppercase tracking-widest ${statusColor} flex flex-col items-end gap-1`}
           >
             <span className={isLive ? "animate-pulse" : ""}>
               {isLive ? "● Live" : "● Offline"}
             </span>
             {lastUpdated && (
-              <span className="text-[12px] font-normal text-ink-3">
+              <span className="text-[10px] normal-case text-neutral-400 dark:text-neutral-500">
                 Updated{" "}
                 {lastUpdated.toLocaleTimeString([], {
                   hour: "2-digit",
@@ -323,7 +275,7 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
         </div>
 
         <div
-          className={`flex justify-between text-[12px] tabular-nums mt-3 ${subTextColor} font-medium`}
+          className={`flex justify-between text-[10px] uppercase mt-3 ${subTextColor} font-medium`}
         >
           <span>{currentSong ? formatTime(progress) : "--:--"}</span>
           <span>
@@ -334,7 +286,7 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
         </div>
 
         {nowPlayingError && (
-          <p className="text-xs text-rose-700 dark:text-rose-400 mt-3">{nowPlayingError}</p>
+          <p className="text-xs text-rose-500 mt-3">{nowPlayingError}</p>
         )}
       </div>
 
@@ -343,27 +295,24 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
         <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 space-y-12">
           <div>
             <h3
-              className={`text-[13px] font-medium ${headingColor} mb-6 border-b border-line pb-2`}
+              className={`text-xs uppercase tracking-widest ${headingColor} mb-6 border-b border-neutral-100 dark:border-neutral-800 pb-2`}
             >
-              Top artists this month
+              Top Artists (This Month)
             </h3>
             {loadingArtists ? (
-              <p className="text-[13px] text-ink-3">Fetching artists…</p>
+              <p className="text-xs text-neutral-400">Fetching artists…</p>
             ) : artists.length ? (
               <div className="grid grid-cols-1 gap-0.5">
                 {artists.map((artist) => (
                   <div
                     key={artist.id}
-                    className="flex items-center justify-between py-3 px-3 -mx-3 hover:bg-surface transition-colors rounded-xl"
+                    className="flex items-center justify-between py-2 px-2 -mx-2 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors rounded-sm"
                   >
-                    <div className="flex items-center gap-4" style={{ "--tone": `var(--${RANK_TONES[(artist.rank - 1) % RANK_TONES.length]})` } as React.CSSProperties}>
-                      <span className="text-[13px] font-semibold w-6 tabular-nums text-[rgb(var(--tone))]">
-                        {String(artist.rank).padStart(2, "0")}
-                      </span>
-                      <span className="shrink-0 w-11 h-11 rounded-full overflow-hidden bg-[rgb(var(--tone)/0.14)] ring-2 ring-[rgb(var(--tone)/0.35)]">
-                        {artist.image && (
-                          <img src={artist.image} alt="" className="w-full h-full object-cover" />
-                        )}
+                    <div className="flex items-center gap-4">
+                      <span
+                        className={`text-xs font-medium w-6 ${headingColor}`}
+                      >
+                        0{artist.rank}
                       </span>
                       <div>
                         <p
@@ -373,30 +322,30 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs text-ink-3">
+                    <span className="text-xs text-neutral-400 dark:text-neutral-500">
                       {artist.followers.toLocaleString()} followers
                     </span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-[13px] text-ink-3">
+              <p className="text-xs text-neutral-400">
                 No listening data for this period.
               </p>
             )}
             {artistsError && (
-              <p className="text-xs text-rose-700 dark:text-rose-400 mt-3">{artistsError}</p>
+              <p className="text-xs text-rose-500 mt-3">{artistsError}</p>
             )}
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-6 border-b border-line pb-2">
+            <div className="flex items-center justify-between mb-6 border-b border-neutral-100 dark:border-neutral-800 pb-2">
               <h3
-                className={`text-[13px] font-medium ${headingColor}`}
+                className={`text-xs uppercase tracking-widest ${headingColor}`}
               >
-                Recent plays
+                Recent Plays
               </h3>
-              <span className="text-[13px] text-ink-2">
+              <span className="text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                 {minutesListened !== null
                   ? `${minutesListened.toLocaleString()} min this month`
                   : loadingHistory
@@ -405,31 +354,26 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
               </span>
             </div>
             {loadingHistory ? (
-              <p className="text-[13px] text-ink-3">Fetching tracks…</p>
+              <p className="text-xs text-neutral-400">Fetching tracks…</p>
             ) : recentTracks.length ? (
               <div className="flex flex-col gap-1">
                 {recentTracks.map((track) => (
                   <div
                     key={track.id}
-                    className="flex items-center gap-4 py-3 px-3 -mx-3 hover:bg-surface transition-colors rounded-xl"
+                    className="flex items-center gap-4 py-2 px-2 -mx-2 hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors rounded-sm"
                   >
-                    <span className="shrink-0 w-11 h-11 rounded-lg overflow-hidden bg-line">
-                      {track.coverUrl && (
-                        <img src={track.coverUrl} alt="" className="w-full h-full object-cover" />
-                      )}
-                    </span>
                     <div className="flex-1 min-w-0">
                       <p
                         className={`text-sm md:text-base ${textColor} font-medium truncate`}
                       >
                         {track.title}
                       </p>
-                      <p className="text-[12px] text-ink-2 truncate">
+                      <p className="text-[11px] text-neutral-400 truncate">
                         {track.artist} · {track.album}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[12px] text-ink-3 tabular-nums">
+                      <p className="text-[10px] text-neutral-400">
                         {formatPlayedAt(track.playedAt)}
                       </p>
                     </div>
@@ -437,12 +381,12 @@ const SpotifyWidget: React.FC<SpotifyWidgetProps> = ({ variant = "full" }) => {
                 ))}
               </div>
             ) : (
-              <p className="text-[13px] text-ink-3">
+              <p className="text-xs text-neutral-400">
                 No recent plays captured.
               </p>
             )}
             {historyError && (
-              <p className="text-xs text-rose-700 dark:text-rose-400 mt-3">{historyError}</p>
+              <p className="text-xs text-rose-500 mt-3">{historyError}</p>
             )}
           </div>
         </div>
