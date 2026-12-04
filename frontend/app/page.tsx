@@ -108,7 +108,7 @@ const Page = () => {
       projects: [
         {
           name: "Bonsai - Language Learning Platform",
-          stack: "React, Next.js, TypeScript, React Query, Zustand, Tailwind CSS, Golang, PostgreSQL",
+          stack: "Next.js, TypeScript, Go, PostgreSQL",
           year: "2025 - 2026",
           link: "https://www.bonsaistudy.com/",
           description: "Built Bonsai 🪴",
@@ -120,7 +120,7 @@ const Page = () => {
       projects: [
         {
           name: "LoL Match Ledger",
-          stack: "TypeScript, Fastify, Prisma, SQLite",
+          stack: "TypeScript, SQLite",
           year: "2026 - present",
           description: `Building a double-entry ledger that tracks gold earned and spent in League of Legends matches.
             Kept the data consistent with atomic transaction posting, balanced debits and credits, and reversals.
@@ -128,15 +128,14 @@ const Page = () => {
         },
         {
           name: "Worlds Bingo",
-          stack: "Ruby, Ruby on Rails, PostgreSQL, Tailwind CSS",
+          stack: "Ruby on Rails, PostgreSQL",
           year: "2026 - present",
           description: `Building a real-time multiplayer bingo app to play along with the League of Legends World Championship.
             Designed a PostgreSQL schema for rooms, players, and cards with unique indexes and foreign keys.`,
         },
         {
           name: "Cubing Coach",
-          stack:
-            "Next.js, TypeScript, Python, Supabase, Web Bluetooth, Ollama, Docker",
+          stack: "Next.js, TypeScript, Python, Supabase",
           year: "2026 - present",
           link: "https://github.com/Jason10293/cubing-coach",
           description: `Built a local-first CFOP training app that connects to GAN smart cubes, captures every turn, and reconstructs solves for interactive replay.
@@ -144,8 +143,7 @@ const Page = () => {
         },
         {
           name: "Budget Agent",
-          stack:
-            "Node.js, Express.js, OpenAI, Sendblue, Google Sheets, Zod",
+          stack: "JavaScript, Node.js, OpenAI",
           year: "2026 - present",
           link: "https://github.com/Jason10293/budget-agent",
           description: `Built an iMessage budgeting assistant that records expenses to Google Sheets and answers questions about totals, merchants, categories, largest purchases, and recent spending.
